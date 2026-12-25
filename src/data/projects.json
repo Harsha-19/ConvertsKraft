@@ -1,0 +1,196 @@
+[
+  {
+    "id": "spec-video-01",
+    "title": "AI Product Film Study",
+    "category": "video",
+    "categoryLabel": "AI Video & Ads",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Concept",
+    "placeholder": true,
+    "aspectRatio": "16/9",
+    "thumbnail": {
+      "src": "/media/video/spec-video-01.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Concept frame for AI Product Film Study"
+    },
+    "note": "16:9 spec product film exploring pacing, framing, and caption-ready structure.",
+    "summary": "A self-initiated concept format for short product films built with AI-assisted production and manual editing. Designed for launch pages, paid social, and founder announcements.",
+    "deliverables": [
+      "16:9 master MP4 + WebM",
+      "Cover thumbnail (WebP)",
+      "Caption-ready cut"
+    ],
+    "video": {
+      "mp4": "/media/video/spec-video-01.mp4",
+      "webm": "/media/video/spec-video-01.webm",
+      "poster": "/media/video/spec-video-01.webp"
+    }
+  },
+  {
+    "id": "spec-video-02",
+    "title": "Launch Ad Hook Study",
+    "category": "video",
+    "categoryLabel": "AI Video & Ads",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Concept",
+    "placeholder": true,
+    "aspectRatio": "16/9",
+    "thumbnail": {
+      "src": "/media/video/spec-video-02.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Concept frame for Launch Ad Hook Study"
+    },
+    "note": "Ad creative variation study built around split opening hooks and end-card clarity.",
+    "summary": "A spec ad creative study demonstrating rapid hook-split variations for Meta and YouTube campaigns, delivered compressed for fast playback across placements.",
+    "deliverables": [
+      "2 hook-split ad cuts",
+      "Compressed MP4 + WebM",
+      "Static end-card frame"
+    ],
+    "video": {
+      "mp4": "/media/video/spec-video-02.mp4",
+      "webm": "/media/video/spec-video-02.webm",
+      "poster": "/media/video/spec-video-02.webp"
+    }
+  },
+  {
+    "id": "thumb-01",
+    "title": "YouTube Thumbnail Redesign Study",
+    "category": "thumbnails",
+    "categoryLabel": "Thumbnails & Posters",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Redesign",
+    "placeholder": true,
+    "aspectRatio": "16/9",
+    "thumbnail": {
+      "src": "/media/thumbnails/thumb-01-after.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Redesigned layout preview for YouTube Thumbnail Redesign Study"
+    },
+    "note": "16:9 before/after hierarchy study — drag, swipe, or use arrow keys to compare.",
+    "summary": "A spec before/after comparison contrasting a flat initial draft against a focused, high-contrast composition engineered for legibility in crowded mobile feeds.",
+    "deliverables": [
+      "Matching 16:9 before & after WebP pair",
+      "Typography & contrast pass",
+      "Mobile feed legibility check"
+    ],
+    "beforeAfter": {
+      "before": "/media/thumbnails/thumb-01-before.webp",
+      "after": "/media/thumbnails/thumb-01-after.webp",
+      "beforeAlt": "Initial unstyled draft layout",
+      "afterAlt": "High-contrast redesigned layout",
+      "width": 1280,
+      "height": 720
+    }
+  },
+  {
+    "id": "poster-02",
+    "title": "Campaign Poster Concept",
+    "category": "thumbnails",
+    "categoryLabel": "Thumbnails & Posters",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Concept",
+    "placeholder": true,
+    "aspectRatio": "4/5",
+    "thumbnail": {
+      "src": "/media/thumbnails/poster-02-after.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Vertical 4:5 poster preview for Campaign Poster Concept"
+    },
+    "note": "4:5 portrait campaign poster pairing structured framing with high-contrast typography.",
+    "summary": "A self-initiated vertical poster study built in the 4:5 feed aspect ratio, comparing an unstyled rough layout against a crisp launch composition.",
+    "deliverables": [
+      "Matching 4:5 before & after WebP pair",
+      "Feed-ready framing",
+      "Source layout export"
+    ],
+    "beforeAfter": {
+      "before": "/media/thumbnails/poster-02-before.webp",
+      "after": "/media/thumbnails/poster-02-after.webp",
+      "beforeAlt": "Initial unstyled portrait poster draft",
+      "afterAlt": "Redesigned portrait poster composition",
+      "width": 800,
+      "height": 1000
+    }
+  },
+  {
+    "id": "web-01",
+    "title": "D2C Landing Page Concept",
+    "category": "web",
+    "categoryLabel": "Web & SEO",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Concept",
+    "placeholder": true,
+    "aspectRatio": "16/9",
+    "thumbnail": {
+      "src": "/media/web/web-01-desktop.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Desktop wireframe preview for D2C Landing Page Concept"
+    },
+    "note": "Fast, mobile-first landing page architecture for product launches and paid traffic.",
+    "summary": "A spec landing page structure designed around clear conversion hierarchy, lightweight static assets, semantic SEO markup, and clean desktop-to-mobile parity.",
+    "deliverables": [
+      "Responsive landing page build",
+      "Metadata & JSON-LD schema",
+      "Desktop + mobile WebP captures"
+    ],
+    "web": {
+      "desktop": "/media/web/web-01-desktop.webp",
+      "desktopWidth": 1280,
+      "desktopHeight": 720,
+      "desktopAlt": "Desktop layout view for D2C Landing Page Concept",
+      "mobile": "/media/web/web-01-mobile.webp",
+      "mobileWidth": 390,
+      "mobileHeight": 844,
+      "mobileAlt": "Mobile layout view for D2C Landing Page Concept",
+      "liveUrl": null,
+      "lighthouse": null
+    }
+  },
+  {
+    "id": "web-02",
+    "title": "Studio Website Redesign Study",
+    "category": "web",
+    "categoryLabel": "Web & SEO",
+    "year": 2026,
+    "type": "SPEC",
+    "conceptLabel": "Redesign",
+    "placeholder": true,
+    "aspectRatio": "16/9",
+    "thumbnail": {
+      "src": "/media/web/web-02-desktop.webp",
+      "width": 1280,
+      "height": 720,
+      "alt": "Desktop wireframe preview for Studio Website Redesign Study"
+    },
+    "note": "Editorial static site blueprint built for speed, structured data, and clear service hierarchy.",
+    "summary": "A spec studio redesign exploring restrained typography, fast static delivery, sitemap and schema setup, and distraction-free case study presentation across viewports.",
+    "deliverables": [
+      "Static site architecture",
+      "Technical SEO & sitemap",
+      "Mobile-first layout pass"
+    ],
+    "web": {
+      "desktop": "/media/web/web-02-desktop.webp",
+      "desktopWidth": 1280,
+      "desktopHeight": 720,
+      "desktopAlt": "Desktop layout view for Studio Website Redesign Study",
+      "mobile": "/media/web/web-02-mobile.webp",
+      "mobileWidth": 390,
+      "mobileHeight": 844,
+      "mobileAlt": "Mobile layout view for Studio Website Redesign Study",
+      "liveUrl": null,
+      "lighthouse": null
+    }
+  }
+]

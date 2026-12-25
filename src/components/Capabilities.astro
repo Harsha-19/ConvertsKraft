@@ -1,0 +1,161 @@
+---
+import { site } from '../lib/site';
+---
+
+<section id="capabilities" class="section capabilities">
+  <div class="container">
+    <div class="capabilities-header">
+      <div class="header-left">
+        <p class="section-index">03 // Capabilities</p>
+        <h2 class="section-title">What we build and ship</h2>
+      </div>
+      <p class="capabilities-legend mono">01–04 Core focus &middot; 05–07 High-ticket builds</p>
+    </div>
+
+    <div class="capabilities-table" role="list" aria-label="Capabilities index">
+      {site.capabilities.map((cap) => (
+        <div class="capability-row" role="listitem">
+          <span class="capability-index mono">{cap.index}</span>
+          <h3 class="capability-name">{cap.name}</h3>
+          <p class="capability-deliverables">{cap.deliverables}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="capabilities-footnote-row">
+      <span class="footnote-dash mono" aria-hidden="true">&mdash;</span>
+      <p class="capabilities-footnote">{site.capabilitiesFootnote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .capabilities-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .capabilities-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .capabilities-legend {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.09em;
+  }
+
+  .capabilities-table {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .capability-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: baseline;
+    padding: 22px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  .capability-row:hover {
+    background-color: var(--bg-surface);
+  }
+
+  .capability-index {
+    color: var(--ink-muted);
+    grid-column: 1;
+  }
+
+  .capability-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.3vw, 1.625rem);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.22;
+    color: var(--ink-primary);
+    grid-column: 2;
+    transition: transform var(--dur-fast) var(--ease-standard);
+  }
+
+  .capability-row:hover .capability-name {
+    transform: translateX(6px);
+  }
+
+  .capability-deliverables {
+    grid-column: 2;
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 48ch;
+  }
+
+  @media (min-width: 768px) {
+    .capability-row {
+      grid-template-columns: 72px minmax(260px, 1fr) minmax(0, 1.3fr);
+      gap: 28px;
+      padding: 30px 20px;
+    }
+
+    .capability-index {
+      grid-column: 1;
+    }
+
+    .capability-name {
+      grid-column: 2;
+    }
+
+    .capability-deliverables {
+      grid-column: 3;
+      font-size: var(--text-base);
+    }
+  }
+
+  .capabilities-footnote-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    margin-top: 28px;
+    padding-inline: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .capabilities-footnote-row {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 28px;
+      padding-inline: 20px;
+    }
+  }
+
+  .footnote-dash {
+    color: var(--ink-muted);
+  }
+
+  .capabilities-footnote {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capability-row:hover .capability-name {
+      transform: none;
+    }
+  }
+</style>

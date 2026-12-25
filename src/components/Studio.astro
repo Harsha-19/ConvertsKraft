@@ -1,0 +1,110 @@
+---
+import { site } from '../lib/site';
+---
+
+<section id="studio" class="section studio">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-index">05 // Studio</p>
+      <h2 class="section-title">Three founders, doing the work</h2>
+    </div>
+
+    <ul class="studio-grid">
+      {site.founders.map((founder, idx) => (
+        <li class="studio-card">
+          <span class="studio-index mono">Founder 0{idx + 1}</span>
+          <div class="studio-body">
+            <h3 class="studio-name">{founder.name}</h3>
+            <p class="studio-role">{founder.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .section-header {
+      margin-bottom: 56px;
+    }
+  }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .studio-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+    padding-block: 36px;
+  }
+
+  .studio-card + .studio-card {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .studio-index {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .studio-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .studio-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.1;
+    color: var(--ink-primary);
+  }
+
+  .studio-role {
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    max-width: 28ch;
+  }
+
+  @media (min-width: 768px) {
+    .studio-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .studio-card {
+      gap: 40px;
+      padding: 44px 32px;
+    }
+
+    .studio-card:first-child {
+      padding-left: 0;
+    }
+
+    .studio-card:last-child {
+      padding-right: 0;
+    }
+
+    .studio-card + .studio-card {
+      border-top: 0;
+      border-left: 1px solid var(--border-hairline);
+    }
+  }
+</style>

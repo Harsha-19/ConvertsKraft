@@ -1,0 +1,129 @@
+---
+import { site } from '../lib/site';
+---
+
+<section id="process" class="section process">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-index">04 // Process</p>
+      <h2 class="section-title">How we work</h2>
+    </div>
+
+    <ol class="process-grid">
+      {site.process.map((step) => (
+        <li class="process-step">
+          <div class="process-step-top">
+            <span class="process-step-num">{step.index}</span>
+            <span class="process-step-tag mono">{step.index} / {step.name}</span>
+          </div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">{step.name}</h3>
+            <p class="process-step-desc">{step.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .section-header {
+      margin-bottom: 56px;
+    }
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding-block: 36px;
+  }
+
+  .process-step + .process-step {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .process-step-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .process-step-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
+  }
+
+  .process-step-tag {
+    color: var(--ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+
+  .process-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .process-step-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    color: var(--ink-primary);
+  }
+
+  .process-step-desc {
+    max-width: 34ch;
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .process-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .process-step {
+      gap: 44px;
+      padding: 44px 32px;
+    }
+
+    .process-step:first-child {
+      padding-left: 0;
+    }
+
+    .process-step:last-child {
+      padding-right: 0;
+    }
+
+    .process-step + .process-step {
+      border-top: 0;
+      border-left: 1px solid var(--border-hairline);
+    }
+  }
+</style>

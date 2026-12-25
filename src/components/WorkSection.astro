@@ -1,0 +1,187 @@
+---
+import projectsData from '../data/projects.json';
+import type { Project } from '../lib/projects';
+import ProjectCard from './ProjectCard.astro';
+import ProjectModal from './ProjectModal.astro';
+
+const projects = projectsData as Project[];
+
+const filters = [
+  { id: 'all', label: 'All', count: projects.length },
+  {
+    id: 'video',
+    label: 'AI Video & Ads',
+    count: projects.filter((p) => p.category === 'video').length,
+  },
+  {
+    id: 'thumbnails',
+    label: 'Thumbnails & Posters',
+    count: projects.filter((p) => p.category === 'thumbnails').length,
+  },
+  {
+    id: 'web',
+    label: 'Web & SEO',
+    count: projects.filter((p) => p.category === 'web').length,
+  },
+];
+
+const formatCount = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="work-header">
+      <div class="work-title-group">
+        <p class="section-index">02 // Selected Work</p>
+        <h2 id="work-title" class="section-title">Selected work</h2>
+        <p class="work-subtitle">
+          Spec concepts and redesign studies across video ads, thumbnails, posters, and web builds.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        {filters.map((filter) => (
+          <button
+            type="button"
+            class="filter-btn mono"
+            data-filter={filter.id}
+            aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+          >
+            <span class="filter-label">{filter.label}</span>
+            <span class="filter-count">{formatCount(filter.count)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite" data-filter-status>
+      Showing {projects.length} of {projects.length} projects.
+    </p>
+
+    <div class="work-grid" data-work-grid>
+      {projects.map((project, idx) => (
+        <ProjectCard project={project} index={idx + 1} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<ProjectModal projects={projects} />
+
+<script>
+  import '../scripts/filter';
+  import '../scripts/modal';
+</script>
+
+<style>
+  .work-header {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  @media (min-width: 1024px) {
+    .work-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 36px;
+      margin-bottom: 52px;
+    }
+  }
+
+  .work-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .work-subtitle {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    max-width: 52ch;
+  }
+
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+    transition: opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  @media (min-width: 640px) {
+    .filter-btn {
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 0.71875rem;
+      white-space: nowrap;
+    }
+  }
+
+  .filter-count {
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .filter-btn:hover {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .filter-btn:hover .filter-count {
+    color: var(--ink-secondary);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background-color: var(--accent-primary);
+    color: var(--ink-primary);
+    border-color: var(--ink-primary);
+  }
+
+  .filter-btn[aria-pressed='true'] .filter-count {
+    color: var(--ink-secondary);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: start;
+    overflow-anchor: none;
+  }
+
+  @media (min-width: 768px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px 36px;
+    }
+  }
+</style>

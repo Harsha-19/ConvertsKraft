@@ -1,0 +1,91 @@
+{
+  "brand": "ConvertsKraft",
+  "domain": "https://convertskraft.com",
+  "location": "Bengaluru, India",
+  "instagramHandle": "@convertskraft",
+  "instagramUrl": "https://instagram.com/convertskraft",
+  "linkedinUrl": "LINKEDIN_URL",
+  "whatsappNumber": "WHATSAPP_NUMBER",
+  "whatsappPrefill": "Hi ConvertsKraft, I would like a free 60-second audit of my thumbnails, ads, or website.",
+  "contactEmail": "CONTACT_EMAIL",
+  "web3formsKey": "WEB3FORMS_KEY",
+  "plansUrl": "https://plans.convertskraft.com",
+  "plansLive": false,
+  "copyrightYear": 2026,
+  "assetsPlaceholder": true,
+  "nav": [
+    { "label": "Work", "href": "#work" },
+    { "label": "Capabilities", "href": "#capabilities" },
+    { "label": "Process", "href": "#process" },
+    { "label": "Studio", "href": "#studio" }
+  ],
+  "capabilities": [
+    {
+      "index": "01",
+      "name": "AI Video Generation",
+      "deliverables": "Product films, launch teasers, AI presenter spots, 16:9 and 9:16 exports"
+    },
+    {
+      "index": "02",
+      "name": "Video & AI Editing",
+      "deliverables": "Retention cuts, captioning, pacing passes, sound clean-up, short-form repurposing"
+    },
+    {
+      "index": "03",
+      "name": "AI Ads (Video + Static)",
+      "deliverables": "Meta and YouTube ad variations, hook splits, static carousels, format resizes"
+    },
+    {
+      "index": "04",
+      "name": "Posters & Thumbnails",
+      "deliverables": "YouTube thumbnails, launch posters, D2C campaign visuals, A/B variants"
+    },
+    {
+      "index": "05",
+      "name": "Web Development",
+      "deliverables": "Static and marketing sites, landing pages, fast mobile layouts, deployment"
+    },
+    {
+      "index": "06",
+      "name": "SEO & GEO Optimization",
+      "deliverables": "Technical SEO, JSON-LD schema, metadata, sitemap, AI-search readiness"
+    },
+    {
+      "index": "07",
+      "name": "AI Content Writing",
+      "deliverables": "Ad scripts, landing page copy, product descriptions, YouTube titles and hooks"
+    }
+  ],
+  "capabilitiesFootnote": "Custom Chatbots & Workflow Automations available on request for existing clients.",
+  "process": [
+    {
+      "index": "01",
+      "name": "Audit",
+      "description": "You send your channel, product, or site. We identify the exact bottleneck."
+    },
+    {
+      "index": "02",
+      "name": "Craft",
+      "description": "We produce the first cut, redesign, or build using AI-assisted workflows and manual finishing."
+    },
+    {
+      "index": "03",
+      "name": "Ship",
+      "description": "Up to 2 tight revision rounds, clean final exports, ready to publish or deploy."
+    }
+  ],
+  "founders": [
+    {
+      "name": "Rohith",
+      "role": "AI Video, Editing, AI Ads & Brand"
+    },
+    {
+      "name": "Harsha",
+      "role": "Web Development, SEO/GEO & Tech Infrastructure"
+    },
+    {
+      "name": "Paritosh",
+      "role": "Posters, Thumbnails, AI Content & Client Growth"
+    }
+  ]
+}
