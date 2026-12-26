@@ -118,6 +118,28 @@ h4 {
   color: var(--ink-primary);
 }
 
+h1 {
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.875rem, 3.8vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+}
+
+p {
+  max-width: 72ch;
+}
+
+small {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
 /* Visible cream focus ring on every interactive element */
 :focus-visible {
   outline: 2px solid var(--ink-primary);
