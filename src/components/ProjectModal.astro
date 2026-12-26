@@ -67,7 +67,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: var(--space-4);
     opacity: 0;
     transition: opacity var(--dur-base) var(--ease-standard);
   }
@@ -82,7 +82,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
 
   @media (min-width: 768px) {
     .modal {
-      padding: 32px;
+      padding: var(--space-6);
     }
   }
 
@@ -118,8 +118,8 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 14px 20px;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-5);
     border-bottom: 1px solid var(--border-hairline);
     background-color: var(--bg-base);
   }
@@ -128,7 +128,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
+    gap: var(--space-2) var(--space-3);
     min-width: 0;
   }
 
@@ -154,10 +154,10 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     min-width: 44px;
     min-height: 44px;
-    padding: 8px 14px;
+    padding: var(--space-2) var(--space-3);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-sm);
     color: var(--ink-primary);
@@ -172,16 +172,16 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-color: var(--ink-muted) var(--bg-base);
-    padding: 20px;
+    padding: var(--space-5);
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--space-5);
   }
 
   @media (min-width: 768px) {
     .modal-body {
-      padding: 28px;
-      gap: 28px;
+      padding: var(--space-6);
+      gap: var(--space-6);
     }
   }
 
@@ -322,7 +322,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   }
 
   .ba-hint {
-    margin-top: 10px;
+    margin-top: var(--space-2);
     text-align: center;
     color: var(--ink-muted);
     font-size: 0.6875rem;
@@ -332,14 +332,14 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-web-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: var(--space-4);
     align-items: start;
   }
 
   @media (min-width: 768px) {
     .modal-web-grid {
       grid-template-columns: minmax(0, 1fr) 186px;
-      gap: 20px;
+      gap: var(--space-4);
       align-items: stretch;
     }
   }
@@ -347,7 +347,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-web-figure {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .modal-web-frame {
@@ -398,7 +398,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-info {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .modal-title {
@@ -418,8 +418,8 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-deliverables-block {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-top: 16px;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
     border-top: 1px solid var(--border-hairline);
   }
 
@@ -430,7 +430,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-deliverables {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   @media (min-width: 768px) {
@@ -442,7 +442,7 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
   .modal-deliverables li {
     color: var(--ink-primary);
     font-size: 0.9375rem;
-    padding-left: 16px;
+    padding-left: var(--space-4);
     position: relative;
   }
 
@@ -460,17 +460,17 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 16px;
+    gap: var(--space-3) var(--space-4);
   }
 
   .lighthouse-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .lighthouse-badge {
-    padding: 6px 10px;
+    padding: var(--space-1) var(--space-2);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-sm);
     background-color: var(--bg-base);
