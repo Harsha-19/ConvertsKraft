@@ -11,6 +11,7 @@
 
 html {
   color-scheme: dark;
+  scrollbar-color: var(--ink-muted) var(--bg-base);
   background-color: var(--bg-base);
   color: var(--ink-primary);
   font-family: var(--font-body);
@@ -20,6 +21,11 @@ html {
   scroll-padding-top: var(--header-height);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--ink-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
