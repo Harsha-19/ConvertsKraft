@@ -90,11 +90,6 @@ import { site } from '../lib/site';
     line-height: 1.22;
     color: var(--ink-primary);
     grid-column: 2;
-    transition: transform var(--dur-fast) var(--ease-standard);
-  }
-
-  .capability-row:hover .capability-name {
-    transform: translateX(6px);
   }
 
   .capability-deliverables {
@@ -151,11 +146,5 @@ import { site } from '../lib/site';
     color: var(--ink-muted);
     font-size: 0.9375rem;
     line-height: 1.6;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .capability-row:hover .capability-name {
-      transform: none;
-    }
   }
 </style>

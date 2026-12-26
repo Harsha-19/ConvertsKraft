@@ -287,13 +287,6 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
 
   .btn-arrow {
     display: inline-block;
-    transition: transform var(--dur-fast) var(--ease-standard);
-  }
-
-  .contact-btn-wa:hover .btn-arrow,
-  .contact-btn-brief:hover .btn-arrow,
-  .contact-btn-brief:focus-visible .btn-arrow {
-    transform: translateX(3px);
   }
 
   .contact-btn-wa:hover,
@@ -493,13 +486,5 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
   .form-status.is-error {
     background-color: var(--accent-primary);
     border: 1px solid var(--ink-primary);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .contact-btn-wa:hover .btn-arrow,
-    .contact-btn-brief:hover .btn-arrow,
-    .contact-btn-brief:focus-visible .btn-arrow {
-      transform: none;
-    }
   }
 </style>
