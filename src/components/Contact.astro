@@ -337,7 +337,7 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
     padding: var(--space-5);
     background-color: var(--bg-base);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
@@ -366,7 +366,7 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
   .audit-config-note {
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     color: var(--ink-secondary);
     font-size: 0.9375rem;
     line-height: 1.5;
@@ -413,7 +413,7 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
     background-color: var(--bg-surface);
     color: var(--ink-primary);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     font-size: var(--text-base);
     line-height: 1.5;
     transition: opacity var(--dur-fast) var(--ease-standard);
@@ -428,7 +428,9 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
   }
 
   .form-input[aria-invalid='true'] {
-    border: 2px solid var(--ink-primary);
+    border-color: var(--ink-primary);
+    outline: 1px solid var(--ink-primary);
+    outline-offset: 0;
   }
 
   .form-textarea {
@@ -473,7 +475,7 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
 
   .form-status {
     padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--ink-primary);

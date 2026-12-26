@@ -43,7 +43,6 @@
   --header-height: 72px;
   --section-pad-y: var(--space-8);
   --radius: 2px;
-  --radius-sm: var(--radius);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
