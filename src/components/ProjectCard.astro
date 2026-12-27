@@ -98,6 +98,18 @@ const modeLabel =
   }
 
   @media (min-width: 1024px) {
+    .project-item {
+      grid-column: span 3;
+    }
+
+    .project-item:nth-child(n + 4) {
+      grid-column: span 2;
+    }
+
+    .project-item:first-child {
+      grid-column: 1 / -1;
+    }
+
     .project-item:first-child .project-trigger {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
