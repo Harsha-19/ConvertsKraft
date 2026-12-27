@@ -1,5 +1,5 @@
 ---
-import { site } from '../lib/site';
+import { site, servicesUrl } from '../lib/site';
 ---
 
 <div
@@ -11,7 +11,7 @@ import { site } from '../lib/site';
   hidden
 >
   <div class="container mobile-menu-header">
-    <a href="#top" class="wordmark" data-menu-link aria-label="ConvertsKraft home">
+    <a href="/" class="wordmark" data-menu-link aria-label="ConvertsKraft home">
       <img
         src="/assets/brand/new_logo_svg.svg"
         alt="ConvertsKraft"
@@ -46,6 +46,12 @@ import { site } from '../lib/site';
           </a>
         </li>
       ))}
+      <li class="mobile-nav-item">
+        <a href={servicesUrl} class="mobile-nav-link" data-menu-link>
+          <span class="mono mobile-nav-index">0{site.nav.length + 2}</span>
+          <span>Services</span>
+        </a>
+      </li>
       {site.plansLive && (
         <li class="mobile-nav-item">
           <a
@@ -55,7 +61,7 @@ import { site } from '../lib/site';
             rel="noopener noreferrer"
             data-menu-link
           >
-            <span class="mono mobile-nav-index">06</span>
+            <span class="mono mobile-nav-index">0{site.nav.length + 3}</span>
             <span>Plans &#8599;</span>
           </a>
         </li>
@@ -63,7 +69,7 @@ import { site } from '../lib/site';
     </ul>
 
     <div class="mobile-menu-footer">
-      <a href="#contact" class="btn btn-primary mobile-menu-cta" data-menu-link data-audit-cta>
+      <a href="/#contact" class="btn btn-primary mobile-menu-cta" data-menu-link data-audit-cta>
         Request Free Audit
       </a>
       <p class="mono mobile-menu-meta">{site.location} · {site.instagramHandle}</p>

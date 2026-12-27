@@ -1,6 +1,10 @@
 import siteData from '../data/site.json';
+import { SITE_URL, SERVICES_URL, getDisplayHost } from '../config/urls.mjs';
 
 export const site = siteData;
+export const siteUrl = SITE_URL;
+export const servicesUrl = SERVICES_URL;
+export const displayHost = getDisplayHost(SITE_URL);
 
 export function isPlaceholderValue(value: string | undefined | null, token: string): boolean {
   if (!value) return true;

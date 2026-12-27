@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { SITE_URL } from './src/config/urls.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -26,7 +27,7 @@ function placeholderWarningIntegration() {
 }
 
 export default defineConfig({
-  site: 'https://convertskraft.com',
+  site: SITE_URL,
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [placeholderWarningIntegration()],

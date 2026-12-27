@@ -1,10 +1,10 @@
 ---
-import { site } from '../lib/site';
+import { site, servicesUrl } from '../lib/site';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="#top" class="wordmark" aria-label="ConvertsKraft home">
+    <a href="/" class="wordmark" aria-label="ConvertsKraft home">
       <img
         src="/assets/brand/ck-symbol.png"
         alt="ConvertsKraft"
@@ -23,6 +23,9 @@ import { site } from '../lib/site';
             <a href={item.href} class="nav-link">{item.label}</a>
           </li>
         ))}
+        <li>
+          <a href={servicesUrl} class="nav-link">Services</a>
+        </li>
       </ul>
     </nav>
 
@@ -37,7 +40,7 @@ import { site } from '../lib/site';
           Plans &#8599;
         </a>
       )}
-      <a href="#contact" class="btn btn-primary header-cta" data-audit-cta>Request Audit</a>
+      <a href="/#contact" class="btn btn-primary header-cta" data-audit-cta>Request Audit</a>
     </div>
 
     <button

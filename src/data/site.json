@@ -1,6 +1,5 @@
 {
   "brand": "ConvertsKraft",
-  "domain": "https://convertskraft.com",
   "location": "Bengaluru, India",
   "instagramHandle": "@convertskraft",
   "instagramUrl": "https://instagram.com/convertskraft",
@@ -14,10 +13,10 @@
   "copyrightYear": 2026,
   "assetsPlaceholder": true,
   "nav": [
-    { "label": "Work", "href": "#work" },
-    { "label": "Capabilities", "href": "#capabilities" },
-    { "label": "Process", "href": "#process" },
-    { "label": "Studio", "href": "#studio" }
+    { "label": "Work", "href": "/#work" },
+    { "label": "Capabilities", "href": "/#capabilities" },
+    { "label": "Process", "href": "/#process" },
+    { "label": "Studio", "href": "/#studio" }
   ],
   "capabilities": [
     {

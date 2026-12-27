@@ -1,5 +1,5 @@
 ---
-import { site, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
+import { site, servicesUrl, displayHost, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
 
 const linkedinUrl = getLinkedinUrl();
 const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
@@ -9,7 +9,7 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
   <div class="container footer-shell">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#top" class="wordmark footer-wordmark" aria-label="ConvertsKraft home">
+        <a href="/" class="wordmark footer-wordmark" aria-label="ConvertsKraft home">
           <img
             src="/assets/brand/new_logo_svg.svg"
             alt="ConvertsKraft"
@@ -24,6 +24,9 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
       </div>
 
       <ul class="footer-links" aria-label="Footer links">
+        <li>
+          <a href={servicesUrl} class="footer-link">Services</a>
+        </li>
         <li>
           <a
             href={site.instagramUrl}
@@ -64,7 +67,7 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
 
     <div class="footer-bottom mono">
       <p>&copy; {site.copyrightYear} {site.brand}</p>
-      <p>convertskraft.com</p>
+      {displayHost && <p>{displayHost}</p>}
     </div>
   </div>
 </footer>
