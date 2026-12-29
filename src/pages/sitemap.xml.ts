@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import site from '../data/site.json';
+import { siteUrl } from '../lib/site';
 
 export const GET: APIRoute = () => {
-  const canonical = `${site.domain.replace(/\/$/, '')}/`;
-  const lastmod = '2026-12-25';
+  const canonical = `${siteUrl}/`;
+  const lastmod = '2026-12-27';
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

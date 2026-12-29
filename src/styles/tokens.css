@@ -26,13 +26,23 @@
   --text-md: 1.0625rem; /* 17px - body desktop */
   --text-lg: 1.125rem;  /* 18px - lead copy */
 
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48, 64, 96px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
   /* Layout & spacing */
   --container-max: 1280px;
-  --gutter: 24px;
+  --gutter: var(--space-5);
   --header-height: 72px;
-  --section-pad-y: 64px;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --section-pad-y: var(--space-8);
+  --radius: 2px;
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -42,14 +52,14 @@
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 32px;
-    --section-pad-y: 96px;
+    --gutter: var(--space-6);
+    --section-pad-y: var(--space-9);
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --gutter: 48px;
-    --section-pad-y: 120px;
+    --gutter: var(--space-7);
+    --section-pad-y: var(--space-9);
   }
 }

@@ -1,5 +1,5 @@
 ---
-import { site, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
+import { site, servicesUrl, displayHost, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
 
 const linkedinUrl = getLinkedinUrl();
 const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
@@ -9,7 +9,7 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
   <div class="container footer-shell">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href="#top" class="wordmark footer-wordmark" aria-label="ConvertsKraft home">
+        <a href="/" class="wordmark footer-wordmark" aria-label="ConvertsKraft home">
           <img
             src="/assets/brand/new_logo_svg.svg"
             alt="ConvertsKraft"
@@ -24,6 +24,9 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
       </div>
 
       <ul class="footer-links" aria-label="Footer links">
+        <li>
+          <a href={servicesUrl} class="footer-link">Services</a>
+        </li>
         <li>
           <a
             href={site.instagramUrl}
@@ -64,7 +67,7 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
 
     <div class="footer-bottom mono">
       <p>&copy; {site.copyrightYear} {site.brand}</p>
-      <p>convertskraft.com</p>
+      {displayHost && <p>{displayHost}</p>}
     </div>
   </div>
 </footer>
@@ -73,19 +76,19 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
   .site-footer {
     background-color: var(--bg-base);
     border-top: 1px solid var(--border-hairline);
-    padding-block: 56px 36px;
+    padding-block: var(--space-7) var(--space-6);
   }
 
   .footer-shell {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: var(--space-6);
   }
 
   .footer-top {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--space-5);
   }
 
   @media (min-width: 768px) {
@@ -99,7 +102,7 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
   .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
   }
 
   .footer-wordmark {
@@ -115,21 +118,21 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
   .footer-links {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
   }
 
   @media (min-width: 768px) {
     .footer-links {
       flex-direction: row;
       align-items: center;
-      gap: 28px;
+      gap: var(--space-5);
     }
   }
 
   .footer-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     min-height: 44px;
     font-size: 0.9375rem;
     color: var(--ink-secondary);
@@ -150,8 +153,8 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
-    padding-top: 24px;
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-5);
     border-top: 1px solid var(--border-hairline);
     color: var(--ink-muted);
     font-size: 0.6875rem;
