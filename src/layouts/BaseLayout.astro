@@ -14,21 +14,25 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
-import { site, siteUrl, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
+import { site, buildSiteUrl, getLinkedinUrl, linkedinIsPlaceholder } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${site.brand} — AI Video Ads, Thumbnails & Fast Websites`,
   description = 'ConvertsKraft builds AI video ads, high-CTR thumbnails and posters, and fast websites with SEO and GEO for founders, YouTubers, and D2C brands.',
+  noindex = false,
 } = Astro.props;
 
-const cleanPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '');
-const canonicalUrl = new URL(cleanPath, siteUrl).href;
-const ogImageUrl = `${siteUrl}/og-image.png`;
+const cleanPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const homeUrl = buildSiteUrl('/');
+const canonicalUrl = buildSiteUrl(cleanPath);
+const ogImageUrl = buildSiteUrl('/og-image.png');
+const robotsContent = noindex ? 'noindex, follow' : 'index, follow';
 const linkedinUrl = getLinkedinUrl();
 
 const sameAs: string[] = [site.instagramUrl];
@@ -41,10 +45,10 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
+      '@id': `${homeUrl}#organization`,
       name: site.brand,
-      url: `${siteUrl}/`,
-      logo: `${siteUrl}/assets/brand/Convertskraft_color_change_logo.png`,
+      url: homeUrl,
+      logo: buildSiteUrl('/assets/brand/Convertskraft_color_change_logo.png'),
       image: ogImageUrl,
       description,
       address: {
@@ -61,18 +65,19 @@ const jsonLd = {
     },
     ...site.capabilities.map((cap) => ({
       '@type': 'Service',
-      '@id': `${siteUrl}/#service-${cap.index}`,
+      '@id': `${homeUrl}#service-${cap.index}`,
       name: cap.name,
       serviceType: cap.name,
       description: cap.deliverables,
       provider: {
-        '@id': `${siteUrl}/#organization`,
+        '@id': `${homeUrl}#organization`,
       },
     })),
   ],
 };
 
 const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+const imageAlt = 'ConvertsKraft — AI video ads, high-CTR thumbnails and posters, and fast websites';
 ---
 
 <!doctype html>
@@ -82,8 +87,8 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={robotsContent} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -97,23 +102,25 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={site.brand} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ConvertsKraft — AI video ads, thumbnails, and fast websites" />
+    <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="ConvertsKraft — AI video ads, thumbnails, and fast websites" />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Structured Data (Organization + Service JSON-LD) -->
-    <script type="application/ld+json" set:html={jsonLdString} />
+    {!noindex && (
+      <script type="application/ld+json" set:html={jsonLdString} />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

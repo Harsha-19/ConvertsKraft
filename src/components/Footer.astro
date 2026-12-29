@@ -25,7 +25,11 @@ const showLinkedin = !linkedinIsPlaceholder && Boolean(linkedinUrl);
 
       <ul class="footer-links" aria-label="Footer links">
         <li>
-          <a href={servicesUrl} class="footer-link">Services</a>
+          <a href={servicesUrl} class="footer-link">
+            <span>Services</span>
+            <span aria-hidden="true">&#8599;</span>
+            <span class="sr-only"> (external ConvertsKraft Services site)</span>
+          </a>
         </li>
         <li>
           <a

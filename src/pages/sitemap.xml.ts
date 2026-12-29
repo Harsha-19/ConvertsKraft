@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import { siteUrl } from '../lib/site';
+import { buildSiteUrl } from '../lib/site';
 
 export const GET: APIRoute = () => {
-  const canonical = `${siteUrl}/`;
+  const canonical = buildSiteUrl('/');
   const lastmod = '2026-12-27';
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

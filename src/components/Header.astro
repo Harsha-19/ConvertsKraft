@@ -4,13 +4,16 @@ import { site, servicesUrl } from '../lib/site';
 
 <header class="site-header">
   <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
-    <filter id="ck-cream" color-interpolation-filters="sRGB">
+    <!-- Preserves the two-tone CK mark in ck-symbol.png: maps burgundy (#401020, G≈0.07)
+         to cream (#F9ECCC) and maps the cream swoop (#F0E0D0, G≈0.90) to header surface
+         (#20090E) so the negative-space detail between C and K stays crisp on dark bg. -->
+    <filter id="ck-two-tone" color-interpolation-filters="sRGB">
       <feColorMatrix
         type="matrix"
-        values="0 0 0 0 0.97647
-                0 0 0 0 0.92549
-                0 0 0 0 0.80000
-                0 0 0 1 0"
+        values="0 -1.025 0 0 1.048
+                0 -1.072 0 0 1.001
+                0 -0.898 0 0 0.863
+                0  0     0 1 0"
       />
     </filter>
   </svg>
@@ -35,7 +38,11 @@ import { site, servicesUrl } from '../lib/site';
           </li>
         ))}
         <li>
-          <a href={servicesUrl} class="nav-link">Services</a>
+          <a href={servicesUrl} class="nav-link nav-link-external">
+            <span>Services</span>
+            <span class="external-arrow" aria-hidden="true">&#8599;</span>
+            <span class="sr-only"> (external ConvertsKraft Services site)</span>
+          </a>
         </li>
       </ul>
     </nav>
@@ -90,7 +97,7 @@ import { site, servicesUrl } from '../lib/site';
   }
 
   .header-logo {
-    filter: url(#ck-cream);
+    filter: url(#ck-two-tone);
   }
 
   .desktop-nav {
@@ -126,7 +133,17 @@ import { site, servicesUrl } from '../lib/site';
     .nav-list {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-3);
+    }
+
+    .nav-link-external {
+      gap: 3px;
+    }
+
+    .external-arrow {
+      font-size: 0.78em;
+      line-height: 1;
+      opacity: 0.78;
     }
 
     .nav-link {
@@ -165,7 +182,7 @@ import { site, servicesUrl } from '../lib/site';
     .header-actions {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-3);
     }
 
     .header-cta {

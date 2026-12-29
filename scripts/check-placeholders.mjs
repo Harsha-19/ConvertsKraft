@@ -49,7 +49,28 @@ if (fs.existsSync(projectsPath)) {
   }
 }
 
-// 3. Check TODO_ASSETS.md presence for quick visibility
+// 3. Check src/pages/ for leftover TODO:/FIXME: copy placeholders
+const pagesDir = path.join(rootDir, 'src', 'pages');
+if (fs.existsSync(pagesDir)) {
+  const scanDir = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        scanDir(fullPath);
+      } else if (/\.(astro|ts|tsx|js|mjs)$/.test(entry.name)) {
+        const content = fs.readFileSync(fullPath, 'utf8');
+        const match = content.match(/\b(TODO|FIXME):/);
+        if (match) {
+          const rel = path.relative(rootDir, fullPath).replace(/\\/g, '/');
+          warnings.push(`${rel} -> contains unfinished "${match[0]}" placeholder`);
+        }
+      }
+    }
+  };
+  scanDir(pagesDir);
+}
+
+// 4. Report warnings for visibility
 const isPostBuild = process.argv.includes('--post-build');
 if (warnings.length > 0) {
   const header = isPostBuild

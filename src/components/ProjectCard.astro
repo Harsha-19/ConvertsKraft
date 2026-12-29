@@ -15,6 +15,8 @@ const ratioClass =
       ? 'ratio-1-1'
       : 'ratio-16-9';
 
+const slot = index === 1 ? 'featured' : index >= 4 ? 'compact' : 'standard';
+
 const modeLabel =
   project.category === 'video'
     ? 'Play Video'
@@ -27,6 +29,7 @@ const modeLabel =
   class={`project-item ${project.placeholder ? 'is-placeholder' : ''}`}
   data-project-card
   data-category={project.category}
+  data-slot={slot}
 >
   <button
     type="button"
@@ -89,35 +92,31 @@ const modeLabel =
     transition: opacity var(--dur-fast) var(--ease-standard);
   }
 
-  @media (min-width: 768px) {
-    .project-item:first-child {
+  /* Featured 6-column bento hierarchy applies only on desktop "All" view
+     so tablet (2-col) and filtered views (2-col) never leave orphan or uneven rows. */
+  @media (min-width: 1024px) {
+    :global(.work-grid[data-active-filter='all']) .project-item {
+      grid-column: span 3;
+    }
+
+    :global(.work-grid[data-active-filter='all']) .project-item[data-slot='compact'] {
+      grid-column: span 2;
+    }
+
+    :global(.work-grid[data-active-filter='all']) .project-item[data-slot='featured'] {
       grid-column: 1 / -1;
       padding-bottom: var(--space-5);
       border-bottom: 1px solid var(--border-hairline);
     }
-  }
 
-  @media (min-width: 1024px) {
-    .project-item {
-      grid-column: span 3;
-    }
-
-    .project-item:nth-child(n + 4) {
-      grid-column: span 2;
-    }
-
-    .project-item:first-child {
-      grid-column: 1 / -1;
-    }
-
-    .project-item:first-child .project-trigger {
+    :global(.work-grid[data-active-filter='all']) .project-item[data-slot='featured'] .project-trigger {
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
       gap: var(--space-6);
       align-items: end;
     }
 
-    .project-item:first-child .project-title {
+    :global(.work-grid[data-active-filter='all']) .project-item[data-slot='featured'] .project-title {
       font-size: clamp(1.625rem, 2.8vw, 2.25rem);
     }
   }
@@ -205,10 +204,6 @@ const modeLabel =
     line-height: 1.2;
     letter-spacing: 0.06em;
     pointer-events: none;
-  }
-
-  .hint-arrow {
-    display: inline-block;
   }
 
   .project-meta {

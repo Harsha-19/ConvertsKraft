@@ -49,7 +49,7 @@ import { site, servicesUrl } from '../lib/site';
       <li class="mobile-nav-item">
         <a href={servicesUrl} class="mobile-nav-link" data-menu-link>
           <span class="mono mobile-nav-index">0{site.nav.length + 2}</span>
-          <span>Services</span>
+          <span>Services <span aria-hidden="true">&#8599;</span><span class="sr-only"> (external ConvertsKraft Services site)</span></span>
         </a>
       </li>
       {site.plansLive && (

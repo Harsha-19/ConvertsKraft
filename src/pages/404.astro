@@ -3,14 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../lib/site';
 ---
 
-<BaseLayout title={`404 — ${site.brand}`}>
+<BaseLayout
+  title={`Page Not Found — ${site.brand}`}
+  description={`The page you requested could not be found on ${site.brand}. Return home to explore selected work or request a free audit.`}
+  noindex={true}
+>
   <section class="section not-found" aria-labelledby="not-found-title">
     <div class="container not-found-inner">
-      <p class="section-index">404</p>
-      <h1 id="not-found-title" class="not-found-title">TODO: 404 heading</h1>
-      <p class="not-found-copy">TODO: 404 description</p>
+      <p class="section-index">404 // Not Found</p>
+      <h1 id="not-found-title" class="not-found-title">Page not found.</h1>
+      <p class="not-found-copy">
+        The link you followed may be outdated or the page may have moved. Head back to explore selected work or request a free 60-second audit.
+      </p>
       <div class="not-found-actions">
-        <a href="/" class="btn btn-primary">{site.brand}</a>
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/#work" class="btn btn-secondary">See Selected Work</a>
       </div>
     </div>
   </section>
@@ -31,13 +38,28 @@ import { site } from '../lib/site';
 
   .not-found-title {
     max-width: 18ch;
+    text-wrap: balance;
   }
 
   .not-found-copy {
     color: var(--ink-secondary);
+    max-width: 52ch;
   }
 
   .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     padding-top: var(--space-2);
+  }
+
+  @media (max-width: 479px) {
+    .not-found-actions {
+      width: 100%;
+    }
+
+    .not-found-actions .btn {
+      width: 100%;
+    }
   }
 </style>
