@@ -117,6 +117,18 @@ const imageAlt = 'ConvertsKraft — AI video ads, high-CTR thumbnails and poster
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
 
+    <!-- Cross-document View Transition opt-in (inline to avoid external CSS parse race) -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+
     <!-- Structured Data (Organization + Service JSON-LD) -->
     {!noindex && (
       <script type="application/ld+json" set:html={jsonLdString} />

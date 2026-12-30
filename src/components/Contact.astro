@@ -174,7 +174,10 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
 
         <div class="form-footer">
           <button type="submit" class="btn btn-primary form-submit" data-submit-btn>
-            Send Brief
+            <span class="submit-label" data-submit-label>Send Brief</span>
+            <svg class="submit-tick" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+              <path class="submit-tick-path" d="M4 10.5L8.2 14.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+            </svg>
           </button>
           <button type="button" class="form-cancel" data-brief-close>
             Close Form
@@ -445,6 +448,96 @@ const encodedKey = formConfigured ? site.web3formsKey : '';
     align-items: center;
     gap: var(--space-4);
     padding-top: var(--space-1);
+  }
+
+  /* Button to Tick — morphs label to animated checkmark ONLY on genuine submit success */
+  .form-submit {
+    position: relative;
+    min-width: 132px;
+    transition:
+      background-color var(--dur-base) var(--ease-standard),
+      color var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
+  }
+
+  .submit-label {
+    display: inline-block;
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard);
+  }
+
+  .submit-tick {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    opacity: 0;
+    transform: scale(0.65);
+    pointer-events: none;
+    transition:
+      opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-base) var(--ease-standard);
+  }
+
+  .submit-tick-path {
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    transition: stroke-dashoffset 320ms var(--ease-standard) 60ms;
+  }
+
+  .form-submit.is-success {
+    background-color: var(--ink-primary);
+    color: var(--bg-base);
+    border-color: var(--ink-primary);
+  }
+
+  .form-submit.is-success .submit-label {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  .form-submit.is-success .submit-tick {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .form-submit.is-success .submit-tick-path {
+    stroke-dashoffset: 0;
+  }
+
+  /* Soft Shake — subtle error feedback scoped only to invalid .form-field */
+  .form-field.is-shaking {
+    animation: soft-shake 320ms var(--ease-standard);
+  }
+
+  @keyframes soft-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    18% {
+      transform: translateX(-4px);
+    }
+    38% {
+      transform: translateX(4px);
+    }
+    58% {
+      transform: translateX(-3px);
+    }
+    78% {
+      transform: translateX(2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form-field.is-shaking {
+      animation: none;
+    }
+
+    .submit-tick-path {
+      transition: none;
+    }
   }
 
   .form-submit[aria-busy='true'] {

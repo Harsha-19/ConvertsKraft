@@ -78,6 +78,11 @@ const modeLabel =
 </article>
 
 <style>
+  .project-item {
+    position: relative;
+    transition: transform var(--dur-base) var(--ease-standard);
+  }
+
   .project-item[hidden] {
     display: none;
   }
@@ -89,7 +94,9 @@ const modeLabel =
     gap: var(--space-4);
     text-align: left;
     border-radius: var(--radius);
-    transition: opacity var(--dur-fast) var(--ease-standard);
+    transition:
+      transform var(--dur-base) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
   }
 
   /* Featured 6-column bento hierarchy applies only on desktop "All" view
@@ -147,6 +154,8 @@ const modeLabel =
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform-origin: center center;
+    transition: transform 420ms var(--ease-standard);
   }
 
   /* On tablet/desktop, frame portrait posters inside a balanced dark gallery mat
@@ -168,9 +177,58 @@ const modeLabel =
     }
   }
 
-  .project-trigger:hover .project-media,
+  /* Growing Card (overall card subtle scale) + Gallery Stretch (distinct media zoom) */
+  @media (hover: hover) and (pointer: fine) {
+    .project-item:hover {
+      z-index: 2;
+    }
+
+    .project-trigger:hover {
+      transform: scale(1.018);
+    }
+
+    .project-trigger:hover .project-img {
+      transform: scale(1.065);
+    }
+
+    .project-trigger:hover .ratio-4-5 .project-img {
+      transform: scale(1.055);
+    }
+
+    .project-trigger:hover .project-media {
+      border-color: var(--ink-primary);
+    }
+  }
+
+  .project-item:focus-within {
+    z-index: 2;
+  }
+
+  .project-trigger:focus-visible {
+    transform: scale(1.018);
+  }
+
+  .project-trigger:focus-visible .project-img {
+    transform: scale(1.065);
+  }
+
+  .project-trigger:focus-visible .ratio-4-5 .project-img {
+    transform: scale(1.055);
+  }
+
   .project-trigger:focus-visible .project-media {
     border-color: var(--ink-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-trigger:hover,
+    .project-trigger:focus-visible,
+    .project-trigger:hover .project-img,
+    .project-trigger:focus-visible .project-img,
+    .project-trigger:hover .ratio-4-5 .project-img,
+    .project-trigger:focus-visible .ratio-4-5 .project-img {
+      transform: none;
+    }
   }
 
   .project-spec-badge {

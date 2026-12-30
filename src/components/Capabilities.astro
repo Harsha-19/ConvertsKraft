@@ -64,17 +64,32 @@ import { site } from '../lib/site';
   }
 
   .capability-row {
+    position: relative;
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr);
     gap: var(--space-2) var(--space-4);
     align-items: baseline;
     padding: var(--space-5) var(--space-3);
     border-bottom: 1px solid var(--border-hairline);
-    transition: opacity var(--dur-fast) var(--ease-standard);
+    transform-origin: center center;
+    transition:
+      transform var(--dur-base) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
   }
 
-  .capability-row:hover {
-    background-color: var(--bg-surface);
+  @media (hover: hover) and (pointer: fine) {
+    .capability-row:hover {
+      z-index: 2;
+      background-color: var(--bg-surface);
+      transform: scale(1.012);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .capability-row:hover {
+      transform: none;
+    }
   }
 
   .capability-index {

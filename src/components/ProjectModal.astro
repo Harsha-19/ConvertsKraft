@@ -324,6 +324,26 @@ const serializedProjects = JSON.stringify(projects).replace(/</g, '\\u003c');
     right: 12px;
   }
 
+  .ba-slider.is-curtain-settled .ba-handle {
+    animation: ba-affordance-pulse 420ms var(--ease-standard);
+  }
+
+  @keyframes ba-affordance-pulse {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ba-slider.is-curtain-settled .ba-handle {
+      animation: none;
+    }
+  }
+
   .ba-hint {
     margin-top: var(--space-2);
     text-align: center;

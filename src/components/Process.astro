@@ -58,11 +58,30 @@ import { site } from '../lib/site';
   }
 
   .process-step {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-5);
     padding-block: var(--space-6);
+    transform-origin: center center;
+    transition:
+      transform var(--dur-base) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .process-step:hover {
+      z-index: 2;
+      background-color: var(--bg-surface);
+      transform: scale(1.018);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process-step:hover {
+      transform: none;
+    }
   }
 
   .process-step + .process-step {

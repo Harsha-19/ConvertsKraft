@@ -7,7 +7,7 @@ import { site } from '../lib/site';
     <div class="hero-masthead">
       <div class="hero-headline-col">
         <p class="section-index">01 // {site.brand} Studio</p>
-        <h1 class="hero-title">AI video ads, thumbnails, and fast websites.</h1>
+        <h1 class="hero-title" data-hero-title>AI video ads, thumbnails, and fast websites.</h1>
       </div>
 
       <div class="hero-aside-col">
@@ -89,6 +89,7 @@ import { site } from '../lib/site';
 
 <script>
   import '../scripts/showreel';
+  import '../scripts/hero';
 </script>
 
 <style>
@@ -151,6 +152,16 @@ import { site } from '../lib/site';
     letter-spacing: -0.036em;
     font-weight: 700;
     text-wrap: balance;
+    transform-origin: left top;
+    transform: scale(var(--hero-scale, 1));
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title {
+      transform: none;
+      will-change: auto;
+    }
   }
 
   @media (min-width: 768px) and (max-width: 1023px) {

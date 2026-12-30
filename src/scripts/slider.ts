@@ -5,12 +5,14 @@ export function buildBeforeAfterSlider(
   aspectRatio: '16/9' | '4/5' | '1/1'
 ): HTMLElement {
   const wrapper = document.createElement('div');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const targetPos = 38;
 
   const slider = document.createElement('div');
   const ratioClass =
     aspectRatio === '4/5' ? 'ratio-4-5' : aspectRatio === '1/1' ? 'ratio-1-1' : 'ratio-16-9';
   slider.className = `ba-slider ${ratioClass}`;
-  slider.style.setProperty('--pos', '38%');
+  slider.style.setProperty('--pos', `${targetPos}%`);
 
   const afterImg = document.createElement('img');
   afterImg.className = 'ba-img';
@@ -48,7 +50,7 @@ export function buildBeforeAfterSlider(
   range.type = 'range';
   range.min = '0';
   range.max = '100';
-  range.value = '38';
+  range.value = String(targetPos);
   range.step = '1';
   range.className = 'ba-range';
   range.setAttribute('aria-label', 'Before and after comparison position');
@@ -63,15 +65,56 @@ export function buildBeforeAfterSlider(
     '</svg>';
 
   const setPosition = (pct: number) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
-    slider.style.setProperty('--pos', `${clamped}%`);
-    range.value = String(clamped);
-    range.setAttribute('aria-valuetext', `${clamped}% before, ${100 - clamped}% after`);
+    const clamped = Math.max(0, Math.min(100, pct));
+    const rounded = Math.round(clamped);
+    slider.style.setProperty('--pos', `${clamped.toFixed(2)}%`);
+    range.value = String(rounded);
+    range.setAttribute('aria-valuetext', `${rounded}% before, ${100 - rounded}% after`);
   };
 
-  setPosition(38);
+  let revealRaf: number | null = null;
+  const cancelReveal = () => {
+    if (revealRaf !== null) {
+      window.cancelAnimationFrame(revealRaf);
+      revealRaf = null;
+    }
+  };
+
+  // Curtain reveal: sweeps from 100% (Before curtain) → 38% when first opened.
+  // Cancels immediately on any pointer or keyboard interaction.
+  if (reducedMotionQuery.matches) {
+    setPosition(targetPos);
+  } else {
+    setPosition(100);
+    const duration = 560;
+    const startTime = performance.now();
+    const startPos = 100;
+
+    const tick = (now: number) => {
+      if (!slider.isConnected) {
+        revealRaf = null;
+        return;
+      }
+      const t = Math.min(1, (now - startTime) / duration);
+      // Cubic ease-out matching editorial restraint
+      const eased = 1 - Math.pow(1 - t, 3);
+      setPosition(startPos + (targetPos - startPos) * eased);
+      if (t < 1) {
+        revealRaf = window.requestAnimationFrame(tick);
+      } else {
+        revealRaf = null;
+        slider.classList.add('is-curtain-settled');
+      }
+    };
+
+    window.requestAnimationFrame(() => {
+      if (!slider.isConnected) return;
+      revealRaf = window.requestAnimationFrame(tick);
+    });
+  }
 
   range.addEventListener('input', () => {
+    cancelReveal();
     setPosition(Number(range.value));
   });
 
@@ -85,6 +128,7 @@ export function buildBeforeAfterSlider(
   };
 
   range.addEventListener('pointerdown', (e) => {
+    cancelReveal();
     dragging = true;
     updateFromClientX(e.clientX);
     if (range.setPointerCapture) {

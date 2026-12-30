@@ -7,6 +7,7 @@ const contactSection = document.getElementById('contact');
 const auditCtas = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-audit-cta]'));
 const form = document.querySelector<HTMLFormElement>('[data-audit-form]');
 const submitBtn = form?.querySelector<HTMLButtonElement>('[data-submit-btn]');
+const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
 const statusEl = form?.querySelector<HTMLElement>('[data-form-status]');
 
 const nameInput = form?.querySelector<HTMLInputElement>('#audit-name');
@@ -22,6 +23,45 @@ const messageError = form?.querySelector<HTMLElement>('#error-message');
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let isSubmitting = false;
+let successResetTimer: number | null = null;
+
+function clearSubmitSuccess() {
+  if (successResetTimer !== null) {
+    window.clearTimeout(successResetTimer);
+    successResetTimer = null;
+  }
+  if (!submitBtn) return;
+  submitBtn.classList.remove('is-success');
+  submitBtn.removeAttribute('aria-label');
+  if (submitLabel) submitLabel.textContent = 'Send Brief';
+}
+
+function showSubmitSuccess() {
+  if (!submitBtn) return;
+  clearSubmitSuccess();
+  submitBtn.classList.add('is-success');
+  submitBtn.setAttribute('aria-label', 'Brief sent successfully');
+  successResetTimer = window.setTimeout(() => {
+    clearSubmitSuccess();
+  }, 3500);
+}
+
+function triggerFieldShake(input: HTMLInputElement | HTMLTextAreaElement | null | undefined) {
+  if (!input || reducedMotionQuery.matches) return;
+  const field = input.closest<HTMLElement>('.form-field');
+  if (!field) return;
+  field.classList.remove('is-shaking');
+  // Force reflow so consecutive invalid submits replay the shake cleanly
+  void field.offsetWidth;
+  field.classList.add('is-shaking');
+  field.addEventListener(
+    'animationend',
+    () => {
+      field.classList.remove('is-shaking');
+    },
+    { once: true }
+  );
+}
 
 function openPanel(focusField = true) {
   if (!panel || !toggleBtn) return;
@@ -34,6 +74,7 @@ function openPanel(focusField = true) {
 
 function closePanel() {
   if (!panel || !toggleBtn) return;
+  clearSubmitSuccess();
   panel.hidden = true;
   toggleBtn.setAttribute('aria-expanded', 'false');
   toggleBtn.focus();
@@ -128,6 +169,7 @@ function validateForm(): boolean {
 
   if (nameVal.length < 2) {
     setFieldError(nameInput, nameError, 'Enter your name (at least 2 characters).');
+    triggerFieldShake(nameInput);
     firstInvalid = firstInvalid || nameInput || null;
   } else {
     setFieldError(nameInput, nameError, '');
@@ -135,9 +177,11 @@ function validateForm(): boolean {
 
   if (!replyVal) {
     setFieldError(replyInput, replyError, 'Enter an email address or WhatsApp number so we can reply.');
+    triggerFieldShake(replyInput);
     firstInvalid = firstInvalid || replyInput || null;
   } else if (!isValidReplyContact(replyVal)) {
     setFieldError(replyInput, replyError, 'Enter a valid email address or phone/WhatsApp number (7–15 digits).');
+    triggerFieldShake(replyInput);
     firstInvalid = firstInvalid || replyInput || null;
   } else {
     setFieldError(replyInput, replyError, '');
@@ -145,9 +189,11 @@ function validateForm(): boolean {
 
   if (!linkVal) {
     setFieldError(linkInput, linkError, 'Enter a link to your channel or website.');
+    triggerFieldShake(linkInput);
     firstInvalid = firstInvalid || linkInput || null;
   } else if (!isValidHttpUrl(linkVal)) {
     setFieldError(linkInput, linkError, 'Enter a full URL starting with https:// or http://.');
+    triggerFieldShake(linkInput);
     firstInvalid = firstInvalid || linkInput || null;
   } else {
     setFieldError(linkInput, linkError, '');
@@ -155,6 +201,7 @@ function validateForm(): boolean {
 
   if (msgVal.length < 10) {
     setFieldError(messageInput, messageError, 'Share a short note on what you need (at least 10 characters).');
+    triggerFieldShake(messageInput);
     firstInvalid = firstInvalid || messageInput || null;
   } else {
     setFieldError(messageInput, messageError, '');
@@ -167,17 +214,21 @@ function validateForm(): boolean {
   return true;
 }
 
-// Clear field error on input once corrected
+// Clear field error (and any prior success tick) on input
 nameInput?.addEventListener('input', () => {
+  clearSubmitSuccess();
   if (nameInput.value.trim().length >= 2) setFieldError(nameInput, nameError, '');
 });
 replyInput?.addEventListener('input', () => {
+  clearSubmitSuccess();
   if (isValidReplyContact(replyInput.value.trim())) setFieldError(replyInput, replyError, '');
 });
 linkInput?.addEventListener('input', () => {
+  clearSubmitSuccess();
   if (isValidHttpUrl(linkInput.value.trim())) setFieldError(linkInput, linkError, '');
 });
 messageInput?.addEventListener('input', () => {
+  clearSubmitSuccess();
   if (messageInput.value.trim().length >= 10) setFieldError(messageInput, messageError, '');
 });
 
@@ -210,10 +261,13 @@ form?.addEventListener('submit', async (event) => {
   }
 
   isSubmitting = true;
+  clearSubmitSuccess();
   if (submitBtn) {
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
-    submitBtn.textContent = 'Sending Brief...';
+  }
+  if (submitLabel) {
+    submitLabel.textContent = 'Sending Brief...';
   }
 
   const payload = {
@@ -250,6 +304,7 @@ form?.addEventListener('submit', async (event) => {
       setFieldError(replyInput, replyError, '');
       setFieldError(linkInput, linkError, '');
       setFieldError(messageInput, messageError, '');
+      showSubmitSuccess();
       setStatus(
         'success',
         'Brief received. We will review your link and reply to the contact you shared.'
@@ -274,7 +329,9 @@ form?.addEventListener('submit', async (event) => {
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');
-      submitBtn.textContent = 'Send Brief';
+      if (!submitBtn.classList.contains('is-success') && submitLabel) {
+        submitLabel.textContent = 'Send Brief';
+      }
     }
   }
 });
